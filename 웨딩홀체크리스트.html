@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>웨딩홀 투어 체크리스트</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --accent-green: #16A34A;
+    --accent-amber: #D97706;
+    --accent-red: #DC2626;
+    --accent-red-soft: rgba(220, 38, 38, 0.10);
+    --radius-card: 20px;
+    --radius-part: 12px;
+    --shadow-float: 0 8px 28px rgba(0, 0, 0, 0.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --accent-green: #4ADE80;
+      --accent-amber: #FBBF24;
+      --accent-red: #F87171;
+      --accent-red-soft: rgba(248, 113, 113, 0.15);
+      --shadow-float: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-height: 1.45;
+  }
+
+  body {
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .glyph {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 16px 0;
+  }
+  .wrap.wide-compare {
+    max-width: 960px;
+  }
+
+  /* Header Summary Card with soft backdrop */
+  .hero {
+    background: #231820 url(_platform/backdrops/a4.jpg) center / cover;
+    color: #FFFFFF;
+    border-radius: var(--radius-card);
+    padding: 20px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .hero-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .hero-pic {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .hero-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .hero-edit-btn {
+    appearance: none;
+    border: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+    border-radius: 999px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .hero-edit-btn:active {
+    transform: scale(0.96);
+  }
+  .hero-stats {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .hero-pct {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .hero-pct .unit {
+    font-size: 19px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.72);
+    margin-left: 2px;
+  }
+  .hero-count {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+  }
+  .progress-track {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #FFFFFF;
+    border-radius: 999px;
+    transition: width 200ms ease-out;
+  }
+
+  /* Hall Tabs */
+  .hall-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 6px;
+    margin-bottom: 12px;
+  }
+  .hall-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 14px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+  }
+  .hall-tab:active {
+    transform: scale(0.97);
+  }
+  .hall-tab.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  /* Category Filter Strip */
+  .strip-outer {
+    min-width: 0;
+    margin-bottom: 14px;
+  }
+  .chip-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 2px 0 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chip-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .chip {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+  }
+  .chip:active {
+    transform: scale(0.96);
+  }
+  .chip.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .chip .badge {
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.72;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius-card);
+    padding: 18px 16px;
+    margin-bottom: 14px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding: 0 2px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+  }
+  .card-title .glyph {
+    color: var(--quiet);
+  }
+  .card-meta {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+
+  /* Basic Info Form Rows */
+  .info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .info-label-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px;
+  }
+  .info-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .info-hint {
+    font-size: 12px;
+    color: var(--faint);
+  }
+  .field {
+    appearance: none;
+    width: 100%;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.45;
+    padding: 12px 14px;
+    border-radius: var(--radius-part);
+    min-height: 44px;
+    outline: none;
+    transition: box-shadow 120ms ease-out;
+  }
+  .field::placeholder {
+    color: var(--faint);
+  }
+  .field:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  textarea.field {
+    resize: vertical;
+    min-height: 68px;
+  }
+
+  /* Checklist Rows */
+  .q-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .q-item {
+    border-radius: var(--radius-part);
+    transition: background 150ms ease-out;
+  }
+  .q-item.open {
+    background: var(--fill);
+    padding-bottom: 10px;
+    margin: 4px 0;
+  }
+  .q-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    min-height: 48px;
+  }
+  .check-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 120ms ease-out;
+  }
+  .check-btn:active {
+    transform: scale(0.9);
+  }
+  .checkbox-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 1.5px solid var(--quiet);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 140ms ease-out, border-color 140ms ease-out;
+    color: transparent;
+  }
+  .check-btn.checked .checkbox-box {
+    background: var(--key);
+    border-color: var(--key);
+    color: var(--on-key);
+  }
+  .q-body-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    flex: 1;
+    min-width: 0;
+    padding: 10px 4px 10px 0;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .q-text {
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text);
+    transition: color 150ms ease-out;
+  }
+  .q-num {
+    color: var(--quiet);
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .q-item.done .q-text {
+    color: var(--faint);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+  .q-item.done .q-num {
+    color: var(--faint);
+  }
+  .q-sub {
+    font-size: 12.5px;
+    color: var(--quiet);
+    line-height: 1.42;
+    margin: 2px 0 0;
+    padding-left: 10px;
+    border-left: none;
+  }
+  .q-sub li {
+    list-style: none;
+    margin: 2px 0;
+  }
+  .q-sub-list {
+    margin: 2px 0 0;
+    padding: 0;
+  }
+  .memo-preview {
+    font-size: 13px;
+    color: var(--quiet);
+    background: var(--fill);
+    border-radius: 10px;
+    padding: 7px 10px;
+    margin-top: 2px;
+    white-space: pre-wrap;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .q-item.open .memo-preview {
+    display: none;
+  }
+  .memo-toggle-icon {
+    width: 40px;
+    height: 44px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--faint);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  .memo-toggle-icon.has-memo {
+    color: var(--text);
+  }
+  .memo-editor {
+    display: none;
+    padding: 0 12px 2px 48px;
+  }
+  .q-item.open .memo-editor {
+    display: block;
+  }
+  .memo-editor textarea.field {
+    background: var(--card);
+    min-height: 76px;
+    font-size: 14px;
+  }
+  .memo-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    gap: 8px;
+  }
+  .memo-saved {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .text-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 36px;
+    padding: 0 10px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .text-btn:active {
+    transform: scale(0.96);
+  }
+  .text-btn.strong {
+    color: var(--text);
+  }
+
+  /* Tips Card */
+  .tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tips-list li {
+    background: var(--fill);
+    border-radius: var(--radius-part);
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--text);
+  }
+
+  /* Footer Reset */
+  .footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 4px 12px;
+  }
+  .footer-note {
+    font-size: 12.5px;
+    color: var(--quiet);
+  }
+  .danger-btn {
+    appearance: none;
+    border: none;
+    background: var(--accent-red-soft);
+    color: var(--accent-red);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .danger-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* Compare Table */
+  .compare-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -4px;
+    padding: 0 4px;
+  }
+  table.compare-tbl {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+  }
+  table.compare-tbl th {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    padding: 8px 12px;
+    vertical-align: bottom;
+  }
+  table.compare-tbl th.row-h {
+    width: 118px;
+    color: var(--quiet);
+    font-weight: 600;
+  }
+  table.compare-tbl td {
+    background: var(--fill);
+    padding: 11px 12px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    vertical-align: top;
+    color: var(--text);
+    white-space: pre-wrap;
+  }
+  table.compare-tbl td.empty {
+    color: var(--faint);
+  }
+  table.compare-tbl td:first-child {
+    background: transparent;
+    color: var(--quiet);
+    font-size: 13px;
+    font-weight: 600;
+    padding-left: 4px;
+    white-space: normal;
+  }
+  table.compare-tbl td:nth-child(2) {
+    border-radius: 12px 0 0 12px;
+  }
+  table.compare-tbl td:last-child {
+    border-radius: 0 12px 12px 0;
+  }
+  .compare-pct-row td {
+    font-weight: 600;
+  }
+
+  /* Empty state */
+  .empty-box {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+
+  /* Modal Sheet */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.42);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    z-index: 100;
+  }
+  .modal-bg.open {
+    display: flex;
+  }
+  @media (min-width: 600px) {
+    .modal-bg {
+      align-items: center;
+    }
+  }
+  .modal-sheet {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 22px 20px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: var(--shadow-float);
+  }
+  .modal-sheet h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .modal-sheet p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--quiet);
+    line-height: 1.5;
+  }
+  .modal-btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .btn {
+    appearance: none;
+    border: none;
+    flex: 1;
+    min-height: 46px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn.secondary {
+    background: var(--fill);
+    color: var(--text);
+  }
+  .btn.primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .btn.danger {
+    background: var(--accent-red);
+    color: #FFFFFF;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    background: var(--key);
+    color: var(--on-key);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+    z-index: 200;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .hidden { display: none !important; }
+
+  @media (min-width: 720px) {
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .info-row.full {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="wrap">
+  <!-- Hero Summary -->
+  <section class="hero" id="hero">
+    <div class="hero-top">
+      <div class="hero-title-group">
+        <img class="hero-pic" src="_platform/pictures/wedding-rings.png" alt="">
+        <div>
+          <h1 id="heroTitle">홀 1</h1>
+          <p class="hero-sub">웨딩홀 투어 체크리스트</p>
+        </div>
+      </div>
+      <button type="button" class="hero-edit-btn" id="renameHallBtn" aria-label="홀 이름 수정">
+        <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
+        <span>이름</span>
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-pct"><span id="heroPct">0</span><span class="unit">%</span></div>
+      <div class="hero-count" id="heroCount">0 / 41 완료 · 메모 0</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="heroBar"></div>
+    </div>
+  </section>
+
+  <!-- Hall Selector Tabs -->
+  <nav class="hall-bar" role="tablist" aria-label="웨딩홀 선택">
+    <button type="button" class="hall-tab active" data-tab="0" id="hallTab0">홀 1</button>
+    <button type="button" class="hall-tab" data-tab="1" id="hallTab1">홀 2</button>
+    <button type="button" class="hall-tab" data-tab="2" id="hallTab2">홀 3</button>
+    <button type="button" class="hall-tab" data-tab="compare" id="hallTabCompare">비교</button>
+  </nav>
+
+  <!-- Main Hall View -->
+  <div id="hallView">
+    <!-- Category Chips -->
+    <div class="strip-outer">
+      <div class="chip-strip" id="chipStrip"></div>
+    </div>
+
+    <!-- Basic Info Card -->
+    <section class="card" id="infoCard">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-list"></use></svg>
+          기본 정보 메모
+        </h2>
+        <span class="card-meta" id="infoFilledCount">0 / 9 입력</span>
+      </div>
+      <div class="info-list info-grid" id="infoList"></div>
+    </section>
+
+    <!-- Questions Container -->
+    <div id="questionsWrap"></div>
+
+    <!-- Tips Card -->
+    <section class="card" id="tipsCard">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          상담 꿀팁
+        </h2>
+      </div>
+      <ul class="tips-list">
+        <li>식대나 대관료 꼭 네고하기!</li>
+        <li>SNS에 후기 쓴다 하고 서비스 추가로 받기 (부케, 식전영상, 모청 등)</li>
+        <li>정 안 된다면 사회자나 혼주메이크업, 부케 등 옵션 서비스 할인 가능한지 확인하기</li>
+        <li>가성비가 제일 중요하다면? 1, 2, 7, 8월 비수기 / 잔여타임 할인 확인하기</li>
+      </ul>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer-bar">
+      <span class="footer-note">체크와 메모는 자동으로 저장돼요</span>
+      <button type="button" class="danger-btn" id="resetBtn">
+        <svg class="glyph" style="width:16px;height:16px" aria-hidden="true"><use href="#glyph-rotate-ccw"></use></svg>
+        이 홀 초기화
+      </button>
+    </div>
+  </div>
+
+  <!-- Compare View -->
+  <div id="compareView" class="hidden">
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-grid"></use></svg>
+          홀 3곳 한눈에 비교
+        </h2>
+        <span class="card-meta">옆으로 밀어서 보기</span>
+      </div>
+      <div class="compare-scroll" id="compareTableWrap"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-bookmark"></use></svg>
+          메모 남긴 질문 모아보기
+        </h2>
+      </div>
+      <div id="compareMemosWrap"></div>
+    </section>
+  </div>
+</div>
+
+<!-- Rename Modal -->
+<div class="modal-bg" id="renameModal" role="dialog" aria-modal="true" aria-labelledby="renameModalTitle">
+  <div class="modal-sheet">
+    <h2 id="renameModalTitle">홀 이름 바꾸기</h2>
+    <p>방문했거나 방문할 웨딩홀 이름으로 바꿔 두면 비교하기 편해요.</p>
+    <input type="text" class="field" id="renameInput" maxlength="24" placeholder="예: 아시아드 비아벨라홀">
+    <div class="modal-btns">
+      <button type="button" class="btn secondary" id="renameCancel">취소</button>
+      <button type="button" class="btn primary" id="renameSave">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reset Confirm Modal -->
+<div class="modal-bg" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+  <div class="modal-sheet">
+    <h2 id="resetModalTitle">이 홀 기록을 초기화할까요?</h2>
+    <p id="resetModalDesc">체크 상태, 기본 정보, 질문 메모가 모두 지워져요. 되돌릴 수 없어요.</p>
+    <div class="modal-btns">
+      <button type="button" class="btn secondary" id="resetCancel">취소</button>
+      <button type="button" class="btn danger" id="resetConfirm">초기화</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">저장됐어요</div>
+
+<script>
+(function() {
+  const DEFAULT_NAMES = ['홀 1', '홀 2', '홀 3'];
+
+  const INFO_FIELDS = [
+    { key: 'date', label: '예식일', placeholder: '예: 2027-08-22 (일)', multiline: false },
+    { key: 'time', label: '예식 시간', placeholder: '예: 12:30', multiline: false },
+    { key: 'rental', label: '대관료', placeholder: '예: 500만 원', multiline: false },
+    { key: 'guarantee', label: '보증인원', placeholder: '예: 250명', multiline: false },
+    { key: 'interval', label: '예식 진행 시간/간격', placeholder: '예: 90분 간격', multiline: false },
+    { key: 'meal', label: '식대 (대인/소인)', hint: '소인 나이 확인', placeholder: '예: 대인 65,000원 / 소인 35,000원 (4~7세)', multiline: false },
+    { key: 'include', label: '포함 사항', placeholder: '예: 생화장식, 본식스냅, 포토테이블...', multiline: true, full: true },
+    { key: 'required', label: '필수 사항', placeholder: '예: 폐백 필수, 특정 스냅 연계...', multiline: true, full: true },
+    { key: 'benefit', label: '당일 계약 혜택', placeholder: '예: 대관료 50만 원 할인, 식대 2천 원 할인...', multiline: true, full: true }
+  ];
+
+  const CATEGORIES = [
+    {
+      id: 'cost',
+      name: '비용 관련 질문',
+      short: '비용',
+      icon: 'wallet',
+      items: [
+        { id: 'cost_1', num: '1', text: '카드/현금 결제 금액 같은지? 현금 할인 혜택 확인' },
+        { id: 'cost_2', num: '2', text: '계약금 전액 환불 가능 여부 및 기간 확인 (위약금 발생 시점)' },
+        { id: 'cost_3', num: '3', text: '당일 계약 혜택 받으려면 언제까지 연락해야 하는지?' },
+        { id: 'cost_4', num: '4', text: '잔금 지불일자' },
+        { id: 'cost_5', num: '5', text: '현금으로 결제 시 현금영수증 가능한지?' },
+        {
+          id: 'cost_6', num: '6',
+          text: '신랑/신부 개별 보증인원인지? 합산 보증인원인지?',
+          notes: ['전체 하객은 넘쳤는데 한쪽 부족하다고 추가금 요구하는지 확인']
+        },
+        {
+          id: 'cost_7', num: '7',
+          text: '생화 장식 기본 범위 확인 / 계절마다 생화 종류 변경?',
+          notes: [
+            '꼭 원하는 생화 장식이 있다면 추가금 얼마인지 확인',
+            '포토테이블 및 포토월의 꽃 장식도 기본 생화장식에 포함되는지'
+          ]
+        },
+        { id: 'cost_8', num: '8', text: '폐백실 사용료와 폐백수모비용이 홀 사용료에 포함인지? (폐백 안 하면 할인 가능?)' },
+        { id: 'cost_9', num: '9', text: '예식일 무료 변경 가능한지? 몇 번까지 가능한지?' },
+        { id: 'cost_10', num: '10', text: '대관료에 조명, 영상, 음향 연출 포함인지?' },
+        { id: 'cost_11', num: '11', text: '옵션 중(현악 3중주, 스크린, 업체 사회자) 사용하지 않으면 대관료 차감되는지 확인' }
+      ]
+    },
+    {
+      id: 'meal',
+      name: '보증인원 & 식사',
+      short: '보증·식사',
+      icon: 'utensils',
+      items: [
+        { id: 'meal_1', num: '1', text: '보증인원 무료로 언제까지 변경(감원, 증원) 가능한지?' },
+        { id: 'meal_2', num: '2', text: '보증인원 초과 시 식대 얼마? 할인가 적용 가능한지?' },
+        { id: 'meal_3', num: '3', text: '보증인원의 몇%까지 식사 여유분 준비되는지?' },
+        { id: 'meal_4', num: '4', text: '보증인원을 다 못 채울 경우 답례품으로 받을 수 있는지?' },
+        { id: 'meal_5', num: '5', text: '식대에 음료 & 주류 포함되는지? 포함된다면 무제한인지?' },
+        { id: 'meal_6', num: '6', text: '식대에 부가세, 봉사료 포함된 금액인지?' },
+        { id: 'meal_7', num: '7', text: '소인 식대는 몇 세 이상부터 적용하는지? 소인도 보증인원에 포함되는지' },
+        { id: 'meal_8', num: '8', text: '웨딩홀에서 식권 제공 여부 (따로 준비해야 하는지)' }
+      ]
+    },
+    {
+      id: 'parking',
+      name: '주차 & 교통',
+      short: '주차·교통',
+      icon: 'car',
+      items: [
+        { id: 'park_1', num: '1', text: '하객 무료 주차 이용 시간은?' },
+        { id: 'park_2', num: '2', text: '하객 무료 주차 시간 이후 요금은?' },
+        { id: 'park_3', num: '3', text: '주차장 주차대수는?' },
+        { id: 'park_4', num: '4', text: '주차장이 협소하여 만차 시 대책이 있는지' },
+        { id: 'park_5', num: '5', text: '셔틀버스 몇 대? 몇 분 간격? 몇 인승? 탑승시간' },
+        { id: 'park_6', num: '6', text: '대절버스 대절 시 주차 및 승하차 동선?' }
+      ]
+    },
+    {
+      id: 'facility',
+      name: '편의시설',
+      short: '편의시설',
+      icon: 'home',
+      items: [
+        { id: 'fac_1', num: '1', text: '혼주 전용 주차장 구비되어 있는지?' },
+        { id: 'fac_2', num: '2', text: '혼주 전용 식사룸/테이블 여부' },
+        { id: 'fac_3', num: '3', text: '혼주 라커 및 대기실 구비 여부' },
+        { id: 'fac_4', num: '4', text: '신부 대기실에 화장실 있는지' },
+        { id: 'fac_5', num: '5', text: '신부대기실~홀 입장 동선은?' },
+        { id: 'fac_6', num: '6', text: '홀 내부 좌석은 몇 석인지?' },
+        { id: 'fac_7', num: '7', text: '컨시어즈에 신랑신부는 물론 혼주도 포함되는지?' }
+      ]
+    },
+    {
+      id: 'extra',
+      name: '부대비용 및 연계 업체',
+      short: '부대비용',
+      icon: 'receipt',
+      items: [
+        { id: 'ext_1', num: '1', text: '본식 스냅 & DVD 필수연계 업체가 있는지?' },
+        {
+          id: 'ext_2', num: '2',
+          text: '본식스냅 원수(원본, 수정본), 원판(단체사진) 포함인지?',
+          notes: [
+            '보정본 몇 장까지 무료 제공? 기본 앨범 페이지 수?',
+            '사진 추가 비용은? 페이지 추가 비용?'
+          ]
+        },
+        { id: 'ext_3', num: '3', text: '플라이샤워 추가금 있는지?' },
+        { id: 'ext_4', num: '4', text: '음원 몇 개까지 가능한지' },
+        { id: 'ext_5', num: '5', text: '포토테이블 무료? 셋팅은 어떻게 되는지?' },
+        { id: 'ext_6', num: '6', text: '화환 반입 가능한지?' },
+        { id: 'ext_7', num: '7', text: '외부 타업체(본식스냅, 본식DVD, 아이폰스냅, 사회자) 반입 시 추가금 있는지?' },
+        { id: 'ext_8', num: '8', text: '도우미 비용 정산은 현금만 가능한지? 현금영수증 가능한지?' },
+        { id: 'ext_9', num: '9', text: '계약한 식 날짜 이전에 홀, 로비, 신부대기실 등 리모델링 계획 있는지?' }
+      ]
+    }
+  ];
+
+  const ALL_ITEMS = CATEGORIES.flatMap(c => c.items);
+  const TOTAL_QUESTIONS = ALL_ITEMS.length;
+
+  // Device-only UI state via sessionStorage
+  let currentTab = sessionStorage.getItem('wh_tab') || '0';
+  let currentFilter = sessionStorage.getItem('wh_filter') || 'all';
+  let openMemoId = null;
+  let toastTimer = null;
+
+  // Per-item localStorage helpers
+  const kName = h => `wh:h${h}:name`;
+  const kInfo = (h, f) => `wh:h${h}:info:${f}`;
+  const kChk = (h, id) => `wh:h${h}:chk:${id}`;
+  const kMemo = (h, id) => `wh:h${h}:memo:${id}`;
+
+  function getHallName(h) {
+    const v = localStorage.getItem(kName(h));
+    return (v && v.trim()) ? v.trim() : DEFAULT_NAMES[h];
+  }
+  function getInfo(h, f) {
+    return localStorage.getItem(kInfo(h, f)) || '';
+  }
+  function isChecked(h, id) {
+    return localStorage.getItem(kChk(h, id)) === '1';
+  }
+  function getMemo(h, id) {
+    return localStorage.getItem(kMemo(h, id)) || '';
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1400);
+  }
+
+  function hallStats(h) {
+    let checked = 0;
+    let memos = 0;
+    for (const item of ALL_ITEMS) {
+      if (isChecked(h, item.id)) checked++;
+      if (getMemo(h, item.id).trim()) memos++;
+    }
+    let infoFilled = 0;
+    for (const f of INFO_FIELDS) {
+      if (getInfo(h, f.key).trim()) infoFilled++;
+    }
+    return { checked, memos, infoFilled, pct: Math.round((checked / TOTAL_QUESTIONS) * 100) };
+  }
+
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderHallTabs() {
+    for (let h = 0; h < 3; h++) {
+      const btn = document.getElementById('hallTab' + h);
+      btn.textContent = getHallName(h);
+      btn.classList.toggle('active', currentTab === String(h));
+    }
+    document.getElementById('hallTabCompare').classList.toggle('active', currentTab === 'compare');
+  }
+
+  function renderHero() {
+    const wrap = document.getElementById('wrap');
+    const renameBtn = document.getElementById('renameHallBtn');
+    if (currentTab === 'compare') {
+      wrap.classList.add('wide-compare');
+      document.getElementById('heroTitle').textContent = '홀 3곳 비교';
+      renameBtn.classList.add('hidden');
+      const totalChecked = hallStats(0).checked + hallStats(1).checked + hallStats(2).checked;
+      const totalMemos = hallStats(0).memos + hallStats(1).memos + hallStats(2).memos;
+      const pct = Math.round((totalChecked / (TOTAL_QUESTIONS * 3)) * 100);
+      document.getElementById('heroPct').textContent = pct;
+      document.getElementById('heroCount').textContent = `전체 ${totalChecked} / ${TOTAL_QUESTIONS * 3} 완료 · 메모 ${totalMemos}`;
+      document.getElementById('heroBar').style.width = pct + '%';
+    } else {
+      wrap.classList.remove('wide-compare');
+      const h = Number(currentTab);
+      const st = hallStats(h);
+      document.getElementById('heroTitle').textContent = getHallName(h);
+      renameBtn.classList.remove('hidden');
+      document.getElementById('heroPct').textContent = st.pct;
+      document.getElementById('heroCount').textContent = `${st.checked} / ${TOTAL_QUESTIONS} 완료 · 메모 ${st.memos}`;
+      document.getElementById('heroBar').style.width = st.pct + '%';
+    }
+  }
+
+  function renderChips(h) {
+    const strip = document.getElementById('chipStrip');
+    const st = hallStats(h);
+    const uncheckedCount = TOTAL_QUESTIONS - st.checked;
+    const chips = [
+      { id: 'all', label: '전체', count: `${st.checked}/${TOTAL_QUESTIONS}` },
+      { id: 'unchecked', label: '남은 질문', count: uncheckedCount },
+      { id: 'info', label: '기본 정보', count: `${st.infoFilled}/9` },
+      { id: 'memoed', label: '메모 있음', count: st.memos }
+    ];
+    for (const c of CATEGORIES) {
+      const done = c.items.filter(i => isChecked(h, i.id)).length;
+      chips.push({ id: c.id, label: c.short, count: `${done}/${c.items.length}` });
+    }
+    strip.innerHTML = chips.map(ch => `
+      <button type="button" class="chip ${currentFilter === ch.id ? 'active' : ''}" data-filter="${ch.id}">
+        <span>${escHtml(ch.label)}</span>
+        <span class="badge">${escHtml(String(ch.count))}</span>
+      </button>
+    `).join('');
+
+    strip.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        sessionStorage.setItem('wh_filter', currentFilter);
+        renderHallView(h);
+      });
+    });
+  }
+
+  function renderInfoCard(h) {
+    const card = document.getElementById('infoCard');
+    const show = currentFilter === 'all' || currentFilter === 'info';
+    card.classList.toggle('hidden', !show);
+    if (!show) return;
+
+    const st = hallStats(h);
+    document.getElementById('infoFilledCount').textContent = `${st.infoFilled} / ${INFO_FIELDS.length} 입력`;
+
+    const list = document.getElementById('infoList');
+    list.innerHTML = INFO_FIELDS.map(f => {
+      const val = getInfo(h, f.key);
+      const hint = f.hint ? `<span class="info-hint">${escHtml(f.hint)}</span>` : '';
+      const cls = f.full ? 'info-row full' : 'info-row';
+      if (f.multiline) {
+        return `<div class="${cls}">
+          <div class="info-label-line">
+            <label class="info-label" for="info_${f.key}">${escHtml(f.label)}</label>${hint}
+          </div>
+          <textarea class="field" id="info_${f.key}" data-key="${f.key}" placeholder="${escHtml(f.placeholder)}">${escHtml(val)}</textarea>
+        </div>`;
+      }
+      return `<div class="${cls}">
+        <div class="info-label-line">
+          <label class="info-label" for="info_${f.key}">${escHtml(f.label)}</label>${hint}
+        </div>
+        <input type="text" class="field" id="info_${f.key}" data-key="${f.key}" value="${escHtml(val)}" placeholder="${escHtml(f.placeholder)}">
+      </div>`;
+    }).join('');
+
+    list.querySelectorAll('.field').forEach(el => {
+      el.addEventListener('input', () => {
+        const key = el.dataset.key;
+        const v = el.value;
+        if (v) localStorage.setItem(kInfo(h, key), v);
+        else localStorage.removeItem(kInfo(h, key));
+        document.getElementById('infoFilledCount').textContent = `${hallStats(h).infoFilled} / ${INFO_FIELDS.length} 입력`;
+        const infoChip = document.querySelector('.chip[data-filter="info"] .badge');
+        if (infoChip) infoChip.textContent = `${hallStats(h).infoFilled}/9`;
+      });
+    });
+  }
+
+  function renderQuestions(h) {
+    const wrap = document.getElementById('questionsWrap');
+    const tipsCard = document.getElementById('tipsCard');
+
+    if (currentFilter === 'info') {
+      wrap.innerHTML = '';
+      tipsCard.classList.add('hidden');
+      return;
+    }
+
+    tipsCard.classList.toggle('hidden', currentFilter !== 'all');
+
+    let renderedCount = 0;
+    const htmlParts = [];
+
+    for (const cat of CATEGORIES) {
+      if (['cost', 'meal', 'parking', 'facility', 'extra'].includes(currentFilter) && currentFilter !== cat.id) {
+        continue;
+      }
+      const items = cat.items.filter(item => {
+        if (currentFilter === 'unchecked') return !isChecked(h, item.id);
+        if (currentFilter === 'memoed') return Boolean(getMemo(h, item.id).trim());
+        return true;
+      });
+      if (items.length === 0) continue;
+      renderedCount += items.length;
+
+      const doneInCat = cat.items.filter(i => isChecked(h, i.id)).length;
+      const rowsHtml = items.map(item => {
+        const done = isChecked(h, item.id);
+        const memo = getMemo(h, item.id);
+        const hasMemo = Boolean(memo.trim());
+        const isOpen = openMemoId === item.id;
+        const notesHtml = (item.notes && item.notes.length)
+          ? `<ul class="q-sub-list">${item.notes.map(n => `<li class="q-sub">· ${escHtml(n)}</li>`).join('')}</ul>`
+          : '';
+        return `
+          <div class="q-item ${done ? 'done' : ''} ${isOpen ? 'open' : ''}" data-id="${item.id}">
+            <div class="q-main">
+              <button type="button" class="check-btn ${done ? 'checked' : ''}" data-action="toggle" data-id="${item.id}" aria-label="체크">
+                <span class="checkbox-box">
+                  <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-check"></use></svg>
+                </span>
+              </button>
+              <button type="button" class="q-body-btn" data-action="memo" data-id="${item.id}">
+                <span class="q-text"><span class="q-num">${escHtml(item.num)}.</span>${escHtml(item.text)}</span>
+                ${notesHtml}
+                ${hasMemo ? `<span class="memo-preview">${escHtml(memo)}</span>` : ''}
+              </button>
+              <button type="button" class="memo-toggle-icon ${hasMemo ? 'has-memo' : ''}" data-action="memo" data-id="${item.id}" aria-label="메모 열기">
+                <svg class="glyph" style="width:17px;height:17px" aria-hidden="true"><use href="#glyph-${isOpen ? 'chevron-up' : 'pencil'}"></use></svg>
+              </button>
+            </div>
+            <div class="memo-editor">
+              <textarea class="field" data-memo-input="${item.id}" placeholder="답변 내용이나 메모를 적어 두세요">${escHtml(memo)}</textarea>
+              <div class="memo-actions">
+                <span class="memo-saved" data-saved="${item.id}">${hasMemo ? '자동 저장됨' : '입력하면 자동 저장'}</span>
+                <button type="button" class="text-btn strong" data-action="close-memo" data-id="${item.id}">닫기</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      htmlParts.push(`
+        <section class="card" data-cat="${cat.id}">
+          <div class="card-head">
+            <h2 class="card-title">
+              <svg class="glyph" aria-hidden="true"><use href="#glyph-${cat.icon}"></use></svg>
+              ${escHtml(cat.name)}
+            </h2>
+            <span class="card-meta" data-cat-count="${cat.id}">${doneInCat} / ${cat.items.length}</span>
+          </div>
+          <div class="q-list">${rowsHtml}</div>
+        </section>
+      `);
+    }
+
+    if (renderedCount === 0) {
+      const msg = currentFilter === 'unchecked'
+        ? '남은 질문이 없어요! 모두 확인 완료!'
+        : (currentFilter === 'memoed' ? '아직 남겨 둔 메모가 없어요. 질문을 눌러 메모를 적어 보세요.' : '표시할 항목이 없어요.');
+      wrap.innerHTML = `<section class="card"><div class="empty-box">${escHtml(msg)}</div></section>`;
+      return;
+    }
+
+    wrap.innerHTML = htmlParts.join('');
+
+    // Wire events
+    wrap.querySelectorAll('[data-action="toggle"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const next = !isChecked(h, id);
+        if (next) localStorage.setItem(kChk(h, id), '1');
+        else localStorage.removeItem(kChk(h, id));
+        renderHero();
+        renderChips(h);
+        if (currentFilter === 'unchecked') {
+          renderQuestions(h);
+        } else {
+          const itemEl = btn.closest('.q-item');
+          itemEl.classList.toggle('done', next);
+          btn.classList.toggle('checked', next);
+          const catEl = btn.closest('section.card');
+          const catId = catEl.dataset.cat;
+          const cat = CATEGORIES.find(c => c.id === catId);
+          if (cat) {
+            const done = cat.items.filter(i => isChecked(h, i.id)).length;
+            const meta = catEl.querySelector(`[data-cat-count="${catId}"]`);
+            if (meta) meta.textContent = `${done} / ${cat.items.length}`;
+          }
+        }
+      });
+    });
+
+    wrap.querySelectorAll('[data-action="memo"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        openMemoId = (openMemoId === id) ? null : id;
+        renderQuestions(h);
+        if (openMemoId) {
+          const ta = wrap.querySelector(`[data-memo-input="${openMemoId}"]`);
+          if (ta) {
+            ta.focus();
+            ta.setSelectionRange(ta.value.length, ta.value.length);
+          }
+        }
+      });
+    });
+
+    wrap.querySelectorAll('[data-action="close-memo"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openMemoId = null;
+        renderQuestions(h);
+      });
+    });
+
+    wrap.querySelectorAll('[data-memo-input]').forEach(ta => {
+      ta.addEventListener('input', () => {
+        const id = ta.dataset.memoInput;
+        const val = ta.value;
+        if (val.trim()) localStorage.setItem(kMemo(h, id), val);
+        else localStorage.removeItem(kMemo(h, id));
+        const saved = wrap.querySelector(`[data-saved="${id}"]`);
+        if (saved) saved.textContent = val.trim() ? '저장됨' : '비워짐';
+        renderHero();
+        const memoChip = document.querySelector('.chip[data-filter="memoed"] .badge');
+        if (memoChip) memoChip.textContent = hallStats(h).memos;
+      });
+    });
+  }
+
+  function renderHallView(h) {
+    renderHero();
+    renderChips(h);
+    renderInfoCard(h);
+    renderQuestions(h);
+  }
+
+  function renderCompareView() {
+    renderHero();
+    const names = [0, 1, 2].map(getHallName);
+    const stats = [0, 1, 2].map(hallStats);
+
+    let html = `<table class="compare-tbl">
+      <thead>
+        <tr>
+          <th class="row-h">항목</th>
+          <th>${escHtml(names[0])}</th>
+          <th>${escHtml(names[1])}</th>
+          <th>${escHtml(names[2])}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="compare-pct-row">
+          <td>체크 진행률</td>
+          <td>${stats[0].checked}/${TOTAL_QUESTIONS} (${stats[0].pct}%)</td>
+          <td>${stats[1].checked}/${TOTAL_QUESTIONS} (${stats[1].pct}%)</td>
+          <td>${stats[2].checked}/${TOTAL_QUESTIONS} (${stats[2].pct}%)</td>
+        </tr>`;
+
+    for (const f of INFO_FIELDS) {
+      html += `<tr><td>${escHtml(f.label)}</td>`;
+      for (let h = 0; h < 3; h++) {
+        const v = getInfo(h, f.key).trim();
+        html += `<td class="${v ? '' : 'empty'}">${escHtml(v || '-')}</td>`;
+      }
+      html += `</tr>`;
+    }
+    html += `</tbody></table>`;
+    document.getElementById('compareTableWrap').innerHTML = html;
+
+    // Collect memoed questions across all 3 halls
+    const memoRows = [];
+    for (const cat of CATEGORIES) {
+      for (const item of cat.items) {
+        const entries = [];
+        for (let h = 0; h < 3; h++) {
+          const m = getMemo(h, item.id).trim();
+          if (m) entries.push({ name: names[h], text: m });
+        }
+        if (entries.length) {
+          memoRows.push({ cat: cat.short, item, entries });
+        }
+      }
+    }
+
+    const memoWrap = document.getElementById('compareMemosWrap');
+    if (!memoRows.length) {
+      memoWrap.innerHTML = `<div class="empty-box">아직 남긴 질문 메모가 없어요.<br>홀 탭에서 질문을 눌러 메모를 적어 보세요.</div>`;
+    } else {
+      memoWrap.innerHTML = memoRows.map(r => `
+        <div style="margin-bottom:14px">
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px">${escHtml(r.cat)} · ${escHtml(r.item.text)}</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            ${r.entries.map(e => `
+              <div style="background:var(--fill);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;white-space:pre-wrap">
+                <strong style="color:var(--quiet);font-size:12px;display:block;margin-bottom:2px">${escHtml(e.name)}</strong>${escHtml(e.text)}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  function render() {
+    renderHallTabs();
+    const isCompare = currentTab === 'compare';
+    document.getElementById('hallView').classList.toggle('hidden', isCompare);
+    document.getElementById('compareView').classList.toggle('hidden', !isCompare);
+    if (isCompare) {
+      renderCompareView();
+    } else {
+      renderHallView(Number(currentTab));
+    }
+  }
+
+  // Hall tab switching
+  document.querySelectorAll('.hall-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentTab = btn.dataset.tab;
+      openMemoId = null;
+      sessionStorage.setItem('wh_tab', currentTab);
+      render();
+    });
+  });
+
+  // Rename Modal
+  const renameModal = document.getElementById('renameModal');
+  const renameInput = document.getElementById('renameInput');
+  document.getElementById('renameHallBtn').addEventListener('click', () => {
+    const h = Number(currentTab);
+    renameInput.value = getHallName(h);
+    renameModal.classList.add('open');
+    setTimeout(() => renameInput.focus(), 80);
+  });
+  document.getElementById('renameCancel').addEventListener('click', () => renameModal.classList.remove('open'));
+  document.getElementById('renameSave').addEventListener('click', () => {
+    const h = Number(currentTab);
+    const val = renameInput.value.trim();
+    if (val) localStorage.setItem(kName(h), val);
+    else localStorage.removeItem(kName(h));
+    renameModal.classList.remove('open');
+    render();
+    showToast('홀 이름을 바꿨어요');
+  });
+  renameInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('renameSave').click();
+  });
+  renameModal.addEventListener('click', e => {
+    if (e.target === renameModal) renameModal.classList.remove('open');
+  });
+
+  // Reset Modal
+  const resetModal = document.getElementById('resetModal');
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    const h = Number(currentTab);
+    document.getElementById('resetModalTitle').textContent = `'${getHallName(h)}' 기록을 초기화할까요?`;
+    resetModal.classList.add('open');
+  });
+  document.getElementById('resetCancel').addEventListener('click', () => resetModal.classList.remove('open'));
+  document.getElementById('resetConfirm').addEventListener('click', () => {
+    const h = Number(currentTab);
+    localStorage.removeItem(kName(h));
+    for (const f of INFO_FIELDS) localStorage.removeItem(kInfo(h, f.key));
+    for (const item of ALL_ITEMS) {
+      localStorage.removeItem(kChk(h, item.id));
+      localStorage.removeItem(kMemo(h, item.id));
+    }
+    openMemoId = null;
+    resetModal.classList.remove('open');
+    render();
+    showToast('초기화됐어요');
+  });
+  resetModal.addEventListener('click', e => {
+    if (e.target === resetModal) resetModal.classList.remove('open');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
